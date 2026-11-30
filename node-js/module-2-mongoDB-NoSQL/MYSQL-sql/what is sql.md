@@ -382,8 +382,86 @@ address text
 
 **examples of join**
 
+# examples of join 
+
+1. join are used to join more than one tables with common field if data matched join all data otherwise return null value
+
+
 ```
 
 select users.*, cname , sname , ctname from users join country on users.cid=country.cid join state on users.sid=state.sid join city on users.ctid=city.ctid;
 
 ```
+
+# examples of join 
+
+2. inner join are used to join more than one tables with common field if data matched one table to another table with common field join all data otherwise return null value
+
+
+```
+
+select users.*, cname , sname , ctname from users inner join country on users.cid=country.cid join state on users.sid=state.sid inner join city on users.ctid=city.ctid;
+
+```
+
+
+# examples of outer join 
+
+  - left join 
+  - right join 
+  - full join (mysql not support it) 
+
+1. **left join** 
+
+ -  left join are used to join first table of left rows with second table of left rows with common field if data matched one table to another table with common field join all data otherwise return null value
+
+
+```
+
+select users.*, cname , sname , ctname from users  left join country on users.cid=country.cid join state on users.sid=state.sid  left join city on users.ctid=city.ctid;
+```
+
+
+
+2. **right join** 
+
+ -  right join are used to join second table of right rows with first table of right rows with common field if data matched one table to another table with common field join all data otherwise return null value
+
+
+```
+
+select users.*, cname , sname , ctname from users  right join country on users.cid=country.cid join state on users.sid=state.sid  right join city on users.ctid=city.ctid;
+```
+
+3. **full join**
+
+  - left join + right join 
+  - full join not supported in mysql 
+
+
+
+4. union join :
+
+  - union join are used to join left + right return all matched or unmatched data from tables 
+
+  **examples**
+
+  ```
+  select users.*, cname , sname , ctname from users  left join country on users.cid=country.cid join state on users.sid=state.sid  left join city on users.ctid=city.ctid
+  union
+  select users.*, cname , sname , ctname from users  right join country on users.cid=country.cid join state on users.sid=state.sid  right join city on users.ctid=city.ctid;
+
+
+  ```
+
+5. cross join : 
+
+ - cross join are used to join if data matched or not matched 
+ - cross join are used to cross of one tables data with another tables data
+ - its return redundant or duplicate repeated data either data matched or not
+
+
+ ```
+ select * from users cross join country;  
+
+ ```
