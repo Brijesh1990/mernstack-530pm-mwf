@@ -39,15 +39,27 @@
 ![alt text](image-1.png)
 
 
-
-
 # work of architectures ? 
 
+**start mongoDB on local server**
+
+1. Press Windows + R.
+2. Type services.msc.
+3. Press Enter.
+4. Find MongoDB Server or MongoDB in the services list.
+5. Right-click it and select Start.
+6. If it is already running, select Restart.
+
+
+```
+Now open MongoDB Compass and connect using:
+mongodb://127.0.0.1:27017
+```
 
 # create database "college"
 
   ```
-  college
+  college_db
   ```
 
 # create a "collection"
@@ -78,7 +90,6 @@
 }
 
 ```
-
 # How to install mongoDB or mongDB compass 
 
 ```
@@ -93,3 +104,82 @@ https://www.mongodb.com/try/download/compass
 
 ```
 
+# mongoDB check in its shell
+
+1. check connection 
+
+  ```
+  mongodb://localhost:27017
+  ```
+2. show all database 
+
+  ```
+  show dbs
+  ```
+
+3. check version 
+
+  ```
+  db.version()
+  ```
+4. select database via shell 
+
+  ```
+  use database_name
+  or
+  use college_db
+  ```
+5. check current database 
+
+  ```
+  db
+  ```
+
+6. show collection 
+
+   ```
+   show collections
+   ```
+
+7. drop a collection 
+
+  ```
+  db.department.drop()
+  ```
+
+8. document creation - insert a queries 
+
+  ```
+  db.collection.insertOne({
+    field1:value,
+    field2:value
+  })
+
+  or
+
+  use college_db
+  db.college.insertOne({
+    collegeid:1,
+    collegename:"marwadi"
+  })
+
+  or
+
+  
+  db.admin.insertMany([{
+  admin_id:101,
+  admin_email:"superadmin@gmail.com",
+  admin_password:"super123456" 
+},
+                    {                 
+  admin_id:102,
+  admin_email:"admin@gmail.com",
+  admin_password:"admin123456"          
+                   
+  }])
+
+  ```
+  
+# create a database in mongoDB 
+
+1. create database with **college_db**
