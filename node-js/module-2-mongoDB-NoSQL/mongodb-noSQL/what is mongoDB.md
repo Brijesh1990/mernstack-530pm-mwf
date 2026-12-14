@@ -58,20 +58,20 @@ mongodb://127.0.0.1:27017
 
 # create database "college"
 
-  ```
-  college_db
-  ```
+```
+college_db
+```
 
 # create a "collection"
 
-  ```
-  students
-  department
-  teachers
-  college
-  employees
-  admin
-  ```
+```
+students
+department
+teachers
+college
+employees
+admin
+```
 
 # create a "document"
 
@@ -81,11 +81,11 @@ mongodb://127.0.0.1:27017
 
 ```
 {
- "name":"Brijesh",
- "age":35,
- "department":"IT",
- "city":"Rajkot",
- "fees":75000
+"name":"Brijesh",
+"age":35,
+"department":"IT",
+"city":"Rajkot",
+"fees":75000
 
 }
 
@@ -103,83 +103,257 @@ https://www.mongodb.com/try/download/compass
 https://www.mongodb.com/try/download/compass
 
 ```
+# create a database in mongoDB 
+
+**create database with **college_db**
 
 # mongoDB check in its shell
 
 1. check connection 
 
-  ```
-  mongodb://localhost:27017
-  ```
+```
+mongodb://localhost:27017
+```
 2. show all database 
 
-  ```
-  show dbs
-  ```
+```
+show dbs
+```
 
 3. check version 
 
-  ```
-  db.version()
-  ```
+```
+db.version()
+```
 4. select database via shell 
 
-  ```
-  use database_name
-  or
-  use college_db
-  ```
+```
+use database_name
+or
+use college_db
+```
 5. check current database 
 
-  ```
-  db
-  ```
+```
+db
+```
 
 6. show collection 
 
-   ```
-   show collections
-   ```
+```
+show collections
+```
 
 7. drop a collection 
 
-  ```
-  db.department.drop()
-  ```
+```
+db.department.drop()
+```
 
 8. document creation - insert a queries 
 
-  ```
-  db.collection.insertOne({
-    field1:value,
-    field2:value
-  })
+```
+db.collection.insertOne({
+field1:value,
+field2:value
+})
 
-  or
+or
 
-  use college_db
-  db.college.insertOne({
-    collegeid:1,
-    collegename:"marwadi"
-  })
+use college_db
+db.college.insertOne({
+collegeid:1,
+collegename:"marwadi"
+})
 
-  or
+or
 
-  
-  db.admin.insertMany([{
-  admin_id:101,
-  admin_email:"superadmin@gmail.com",
-  admin_password:"super123456" 
+
+db.admin.insertMany([{
+admin_id:101,
+admin_email:"superadmin@gmail.com",
+admin_password:"super123456" 
 },
-                    {                 
-  admin_id:102,
-  admin_email:"admin@gmail.com",
-  admin_password:"admin123456"          
-                   
-  }])
+              {                 
+admin_id:102,
+admin_email:"admin@gmail.com",
+admin_password:"admin123456"          
+              
+}])
 
-  ```
+or 
+
+db.employees.insertMany([
+{
+employee_id:1001,
+employee_name:"brijesh",
+employee_email:"brijesh@gmail.com",
+employee_password:"b123",
+employees_gender:"male",
+}
+])
+
+or
+
+db.employees.insertMany([
+{
+employee_id:1002,
+employee_name:"meet",
+employee_email:"meet007@gmail.com",
+employee_password:"123",
+employees_gender:"male",
+},
+{
+employee_id:1003,
+employee_name:"twinkle",
+employee_email:"twinkle@gmail.com",
+employee_password:"t123",
+employees_gender:"female",
+},
+
+
+])
+
+```
+
+# insert document with array 
+
+1. insert with insertMany() method add a multiple data in collection
+2. using array we add multiple rows or document in a collection 
+
+```
+db.faculty.insertMany([
+  {
+    faculty_id:1001,
+    faculty_name:"meet",
+    faculty_email:"meet007@gmail.com",
+    faculty_password:"123",
+    faculty_gender:"male",
+    skills:["python","mernstack","fullstack"],
+    address:"150 feet ring road rajkot"
+  },
+  {
+    faculty_id:1002,
+    faculty_name:"mahipal",
+    faculty_email:"mahi007@gmail.com",
+    faculty_password:"123456",
+    faculty_gender:"male",
+    skills:["mernstack","fullstack"],
+    address:"150 feet ring road rajkot"
+  },
+ {
+    faculty_id:1003,
+    faculty_name:"mansi",
+    faculty_email:"mansi007@gmail.com",
+    faculty_password:"1236789",
+    faculty_gender:"female",
+    skills:["python","mernstack","fullstack"],
+    address:"150 feet ring road rajkot"
+  },
   
-# create a database in mongoDB 
 
-1. create database with **college_db**
+])
+
+```
+
+
+# insert data in collection with date 
+
+```
+db.students.insertMany([
+  {
+    student_id:1001,
+    student_name:"meet",
+    student_email:"meet007@gmail.com",
+    student_password:"123",
+    students_gender:"male",
+    added_date:new Date("2026-12-14")
+  },
+  {
+    student_id:1002,
+    student_name:"mahi",
+    student_email:"mahi007@gmail.com",
+    student_password:"12345",
+    students_gender:"male",
+    added_date:new Date("2026-12-14")
+  },
+  
+
+])
+
+```
+
+
+# document in MongoDB for find
+
+1. The find() is an method of mongoDB 
+2. The find() retrieve data from collection
+3. The find() are retrieve data from collection on condition based
+
+**solutions or query**
+
+**find()**
+
+```
+db.faculty.find()
+
+```
+**findone()**
+
+```
+db.faculty.find({
+
+  employee_name:"mahipal"
+})
+```
+
+**find condition based**
+
+```
+db.faculty.find({
+
+  faculty_gender:"male"
+})
+
+```
+
+# retrieve particular selected filed data from collection
+
+```
+db.faculty.find({
+  {
+
+  },
+  {
+    employee_id:1001
+  }
+})
+```
+
+# mongoDB comparision operator 
+
+1. $eq : equal to 
+2. $ne : not equal to
+3. $gt : greater than
+4. $gte: greater than or equal to
+5. $lt : less than 
+6. $lte: less than or equal to 
+7. $in : matches any listed values 
+8. $nin : matches none of listed values 
+
+**examples of operators**
+1. select those employee details who's salary greater than 30000
+```
+db.faculty.find({
+
+  salary:{$gt:30000}
+})
+
+or
+
+db.faculty.find({
+
+  salary:{$gte:30000}
+})
+
+```
