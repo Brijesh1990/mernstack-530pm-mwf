@@ -211,7 +211,6 @@ employee_password:"t123",
 employees_gender:"female",
 },
 
-
 ])
 
 ```
@@ -356,4 +355,113 @@ db.faculty.find({
   salary:{$gte:30000}
 })
 
+```
+
+# mongoDB logical  operator 
+
+1. $and : all condition must be true 
+2. $or  : any condition must be true
+3. $not : negates a condition 
+4. $nor:  all condition is false 
+
+# mongoDB update query ?
+1. update or modify existing document 
+
+- **updateOne()**: update a single data
+
+```
+db.teachers.updateOne(
+
+  {teachers_name:"mitesh"},
+  {$set:{teachers_name:"mukesh"}}
+  
+)
+```
+
+
+- **updateMany()**: update a Many data or document
+
+```
+db.faculty.updateMany(
+
+  {faculty_name:"meet"},
+  {$set:{faculty_name:"roshan", faculty_email:"roshan@gmail.com", faculty_gender:"female",skills:["cooking","dancing"]}}
+  
+)
+```
+
+
+- **Replace document**:  replace a  data or document from collection
+
+```
+db.faculty.replaceOne(
+
+ db.faculty.replaceOne( 
+  {faculty_id:1003},
+  {
+    faculty_name:"twinkle", faculty_email:"twinkle@gmail.com", 
+    skills:["mernstack","node js","express js","rest api","react js"], 
+    address:"near cg road ahemdabad"
+  }
+  
+)
+  
+)
+
+```
+
+- **findOneAndUpdate()**: finds and update a document
+
+```
+db.faculty.findOneAndUpdate(
+  {faculty_name:"mahipal"},
+  {$set:{faculty_email:"mahipal007@gmail.com"}}
+)
+
+```
+
+# delete document from collection ?
+ 
+**deleteOne()** : delete one document
+
+```
+db.faculty.deleteOne(
+  {faculty_name:"mahipal"}
+)
+
+```
+ 
+**deleteMany()** : delete one or more than one document
+
+```
+db.employees.deleteMany(
+  {employees_gender:"male"}
+)
+
+```
+**deleteMany()** : delete all  document
+
+```
+db.employees.deleteMany({})
+```
+
+**findOneAndDelete()** : find one document and delete it 
+
+```
+db.employees.findOneAndDelete(
+  {employees_name:"twinkle"}
+)
+```
+# How to delete collection ? 
+
+1. delete a collection
+```
+db.employees.drop()
+```
+
+# How to delete database ? 
+
+1. delete a database
+```
+db.dropDatabase()
 ```
